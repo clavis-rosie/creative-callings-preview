@@ -1,0 +1,807 @@
+<!--
+Creative Callings Project — WordPress Homepage Draft
+Version 3: BU/CPT Red Theme + More Dynamic Layout
+
+How to use:
+1. In WordPress, create or edit the Creative Callings page.
+2. Add a Custom HTML block.
+3. Paste everything below into that block.
+4. Replace image URLs with BU Media Library image URLs.
+5. Replace placeholder links (#) with final BU page links or anchors.
+
+Design direction:
+- BU/CPT-style red, black, white, and warm-gray theme.
+- Removes the hero eyebrow text above the title.
+- Removes the underline under “Creative Callings.”
+- Adds quick highlights, hover motion, a featured story section, and a cleaner resource directory.
+- Reduces duplicated content by keeping one brief overview and moving detailed links into the directory.
+-->
+
+<style>
+  :root {
+    --cc-bu-red: #cc0000;
+    --cc-bu-red-dark: #990000;
+    --cc-black: #111111;
+    --cc-charcoal: #2b2b2b;
+    --cc-gray-text: #555555;
+    --cc-light: #f4f4f4;
+    --cc-light-2: #eeeeee;
+    --cc-white: #ffffff;
+    --cc-border: #dddddd;
+  }
+
+  .cc-page {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cc-black);
+    line-height: 1.55;
+    background: var(--cc-white);
+  }
+
+  .cc-page * {
+    box-sizing: border-box;
+  }
+
+  .cc-page a {
+    color: var(--cc-bu-red);
+  }
+
+  .cc-page a:hover,
+  .cc-page a:focus {
+    color: var(--cc-bu-red-dark);
+  }
+
+  .cc-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.66)),
+      url('https://via.placeholder.com/1600x760?text=Creative+Callings+Hero+Image') center/cover no-repeat;
+    color: var(--cc-white);
+    padding: 92px 7% 98px;
+    margin-bottom: 0;
+    border-top: 8px solid var(--cc-bu-red);
+  }
+
+  .cc-kicker {
+    color: var(--cc-bu-red);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+
+  .cc-hero h1 {
+    max-width: 940px;
+    font-size: clamp(42px, 6vw, 74px);
+    line-height: 0.96;
+    margin: 0 0 24px;
+    color: var(--cc-white);
+    font-weight: 900;
+  }
+
+  .cc-hero p {
+    max-width: 820px;
+    font-size: 21px;
+    margin: 0 0 34px;
+    color: var(--cc-white);
+  }
+
+  .cc-button-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .cc-btn {
+    display: inline-block;
+    padding: 13px 20px;
+    border: 3px solid var(--cc-bu-red);
+    color: var(--cc-white) !important;
+    background: var(--cc-bu-red);
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: all 0.18s ease-in-out;
+  }
+
+  .cc-btn:hover,
+  .cc-btn:focus {
+    background: var(--cc-bu-red-dark);
+    border-color: var(--cc-bu-red-dark);
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: var(--cc-white) !important;
+  }
+
+  .cc-btn-outline {
+    background: transparent;
+    color: var(--cc-white) !important;
+    border-color: var(--cc-white);
+  }
+
+  .cc-btn-outline:hover,
+  .cc-btn-outline:focus {
+    background: var(--cc-white);
+    border-color: var(--cc-white);
+    color: var(--cc-black) !important;
+  }
+
+  .cc-section {
+    padding: 0 7% 64px;
+  }
+
+  .cc-section:first-of-type {
+    padding-top: 58px;
+  }
+
+  .cc-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .cc-section h2 {
+    font-size: clamp(31px, 4vw, 46px);
+    line-height: 1.05;
+    margin: 0;
+    color: var(--cc-black);
+    font-weight: 900;
+  }
+
+  .cc-underline {
+    width: 76px;
+    height: 5px;
+    background: var(--cc-bu-red);
+    margin-top: 11px;
+  }
+
+  .cc-section-intro {
+    max-width: 780px;
+    color: var(--cc-gray-text);
+    font-size: 18px;
+    margin: 18px 0 0;
+  }
+
+  .cc-stats-wrap {
+    background: var(--cc-black);
+    color: var(--cc-white);
+    padding: 0 7% 54px;
+  }
+
+  .cc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.22);
+    border-top: 6px solid var(--cc-bu-red);
+  }
+
+  .cc-stat {
+    background: var(--cc-black);
+    padding: 28px 24px;
+  }
+
+  .cc-stat strong {
+    display: block;
+    color: var(--cc-white);
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .cc-stat span {
+    display: block;
+    color: #dddddd;
+    font-size: 15px;
+  }
+
+  .cc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cc-card {
+    background: var(--cc-light);
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 5px solid var(--cc-bu-red);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cc-card:hover,
+  .cc-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  }
+
+  .cc-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(8%);
+  }
+
+  .cc-card-body {
+    padding: 26px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .cc-label {
+    display: inline-block;
+    color: var(--cc-bu-red);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .cc-card h3 {
+    color: var(--cc-black);
+    font-size: 24px;
+    line-height: 1.12;
+    margin: 0 0 14px;
+    font-weight: 900;
+  }
+
+  .cc-card p {
+    color: var(--cc-charcoal);
+    font-size: 16px;
+    margin: 0 0 22px;
+  }
+
+  .cc-readmore {
+    margin-top: auto;
+    color: var(--cc-black) !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  .cc-readmore::after {
+    content: '';
+    display: block;
+    width: 38px;
+    height: 3px;
+    background: var(--cc-bu-red);
+    margin-top: 7px;
+    transition: width 0.18s ease-in-out;
+  }
+
+  .cc-readmore:hover,
+  .cc-readmore:focus {
+    color: var(--cc-bu-red) !important;
+    text-decoration: none;
+  }
+
+  .cc-readmore:hover::after,
+  .cc-readmore:focus::after {
+    width: 68px;
+  }
+
+  .cc-feature {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--cc-light);
+    padding: 46px;
+    border-left: 8px solid var(--cc-bu-red);
+  }
+
+  .cc-feature h2 {
+    margin-bottom: 18px;
+  }
+
+  .cc-feature p {
+    font-size: 18px;
+    color: var(--cc-charcoal);
+  }
+
+  .cc-feature img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    filter: grayscale(10%);
+  }
+
+  .cc-feature-dark {
+    background: var(--cc-black);
+    color: var(--cc-white);
+    border-left: 8px solid var(--cc-bu-red);
+  }
+
+  .cc-feature-dark h2,
+  .cc-feature-dark p {
+    color: var(--cc-white);
+  }
+
+  .cc-feature-dark .cc-kicker {
+    color: var(--cc-white);
+    border-left: 6px solid var(--cc-bu-red);
+    padding-left: 13px;
+  }
+
+  .cc-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .cc-panel {
+    border: 1px solid var(--cc-border);
+    padding: 32px;
+    background: var(--cc-white);
+    border-top: 5px solid var(--cc-bu-red);
+  }
+
+  .cc-panel h3 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    color: var(--cc-black);
+  }
+
+  .cc-list {
+    padding-left: 20px;
+    margin: 0;
+    color: var(--cc-charcoal);
+  }
+
+  .cc-list li {
+    margin-bottom: 10px;
+  }
+
+  .cc-list a {
+    color: var(--cc-black);
+    font-weight: 800;
+    text-decoration-color: var(--cc-bu-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .cc-list a:hover,
+  .cc-list a:focus {
+    color: var(--cc-bu-red);
+  }
+
+  .cc-quote {
+    background: var(--cc-black);
+    color: var(--cc-white);
+    padding: 46px 7%;
+    margin: 0 0 64px;
+    border-top: 8px solid var(--cc-bu-red);
+  }
+
+  .cc-quote blockquote {
+    max-width: 980px;
+    margin: 0;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.22;
+    font-weight: 800;
+  }
+
+  .cc-quote cite {
+    display: block;
+    margin-top: 20px;
+    color: var(--cc-white);
+    font-style: normal;
+    font-weight: 900;
+    border-left: 6px solid var(--cc-bu-red);
+    padding-left: 13px;
+  }
+
+  .cc-footer-cta {
+    background: var(--cc-light);
+    padding: 54px 7%;
+    text-align: center;
+    margin-top: 20px;
+    border-top: 8px solid var(--cc-bu-red);
+  }
+
+  .cc-footer-cta h2 {
+    margin: 0 0 16px;
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--cc-black);
+  }
+
+  .cc-footer-cta p {
+    max-width: 720px;
+    margin: 0 auto 26px;
+    color: var(--cc-charcoal);
+    font-size: 18px;
+  }
+
+  .cc-small-note {
+    color: var(--cc-gray-text);
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 1120px) {
+    .cc-grid,
+    .cc-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cc-hero,
+    .cc-section,
+    .cc-quote,
+    .cc-footer-cta,
+    .cc-stats-wrap {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .cc-hero {
+      padding-top: 64px;
+      padding-bottom: 70px;
+    }
+
+    .cc-section-header {
+      display: block;
+    }
+
+    .cc-grid,
+    .cc-feature,
+    .cc-two-col,
+    .cc-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .cc-feature {
+      padding: 30px;
+    }
+
+    .cc-card img,
+    .cc-feature img {
+      height: 230px;
+    }
+  }
+</style>
+
+<div class="cc-page">
+  <section class="cc-hero" id="top">
+    <h1>Creative Callings Project</h1>
+    <p>Collaboration, innovation, and prophetic witness for an inspired tomorrow. Explore resources, congregational stories, and project wisdom on calling, vocation, meaning, and purpose.</p>
+    <div class="cc-button-row">
+      <a class="cc-btn" href="#explore">Explore the Project</a>
+      <a class="cc-btn cc-btn-outline" href="#resources">View Resources</a>
+    </div>
+  </section>
+
+  <section class="cc-stats-wrap" aria-label="Creative Callings project highlights">
+    <div class="cc-stats">
+      <div class="cc-stat">
+        <strong>5-Year Grant</strong>
+        <span>Supporting vocational reflection and congregational innovation</span>
+      </div>
+      <div class="cc-stat">
+        <strong>$1.5 Million</strong>
+        <span>A Lilly Endowment-funded initiative at Boston University School of Theology</span>
+      </div>
+      <div class="cc-stat">
+        <strong>Innovation Hub</strong>
+        <span>A learning space for theological reflection, creativity, and ministry design</span>
+      </div>
+      <div class="cc-stat">
+        <strong>New England</strong>
+        <span>Focused on mainline Protestant congregations and their local contexts</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-section" id="overview">
+    <div class="cc-feature">
+      <div>
+        <div class="cc-kicker">Project Overview</div>
+        <h2>An innovation hub for vocational reflection in congregations</h2>
+        <p>Creative Callings brought together ordained and lay congregational leaders with Boston University School of Theology faculty and students to foster theological reflection, contextual learning, and creative ministry around Christian calling.</p>
+        <p>The project supported congregations as they named vocational questions, designed new ministries, and explored what it means to live lives of meaning and purpose in their own contexts.</p>
+        <a class="cc-btn" href="#resource-directory">View Project Directory</a>
+      </div>
+      <img src="https://via.placeholder.com/900x650?text=Innovation+Hub+Gathering" alt="Creative Callings gathering placeholder image">
+    </div>
+  </section>
+
+  <section class="cc-section" id="explore">
+    <div class="cc-section-header">
+      <div>
+        <h2>Explore Creative Callings</h2>
+        <div class="cc-underline"></div>
+        <p class="cc-section-intro">Begin with the core areas of the project: vision, innovation hub, congregational stories, and curated resources for communities exploring vocation.</p>
+      </div>
+      <a class="cc-btn" href="#resource-directory">View Full Directory</a>
+    </div>
+
+    <div class="cc-grid">
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Our+Vision" alt="Our vision placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Vision</span>
+          <h3>Our Vision</h3>
+          <p>Discover why congregations and members were invited to reflect on identity, vocation, relationships, and faithful life in changing contexts.</p>
+          <a class="cc-readmore" href="#vision">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Innovation+Hub" alt="Innovation hub placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Practice</span>
+          <h3>Innovation Hub</h3>
+          <p>Learn how webinars, conferences, hub events, and collaborative learning supported new ministries of calling and discernment.</p>
+          <a class="cc-readmore" href="#innovation-hub">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Congregational+Stories" alt="Congregational stories placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Stories</span>
+          <h3>Congregational Conversations</h3>
+          <p>Read stories from partner congregations as they discerned calling through ministry, community care, justice work, music, and formation.</p>
+          <a class="cc-readmore" href="#stories">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Hub+Resources" alt="Hub resources placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Resources</span>
+          <h3>Hub Resources</h3>
+          <p>Browse recommended books, partner projects, and external resources for congregations and individuals exploring vocation and purpose.</p>
+          <a class="cc-readmore" href="#resources">View Resources ›</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cc-section" id="featured-story">
+    <div class="cc-feature cc-feature-dark">
+      <div>
+        <div class="cc-kicker">Featured Congregational Story</div>
+        <h2>Ministries of Sustenance and Joy</h2>
+        <p>St. Mary’s Episcopal Church in Dorchester explored calling through food ministry, Sunday brunches, social justice work, music, diversity, and community care.</p>
+        <p>This featured story gives visitors an immediate human entry point into the project before they browse the full collection of congregational conversations.</p>
+        <a class="cc-btn" href="#">Read the Story</a>
+      </div>
+      <img src="https://via.placeholder.com/900x650?text=St.+Mary%27s+Episcopal+Church" alt="St. Mary's Episcopal Church placeholder image">
+    </div>
+  </section>
+
+  <section class="cc-section" id="stories">
+    <div class="cc-section-header">
+      <div>
+        <h2>Congregational Conversations</h2>
+        <div class="cc-underline"></div>
+        <p class="cc-section-intro">Stories from congregations that explored calling in their own local contexts.</p>
+      </div>
+    </div>
+
+    <div class="cc-grid">
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=St.+Mary%27s+Episcopal+Church" alt="St. Mary's Episcopal Church placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Congregational Story</span>
+          <h3>Ministries of Sustenance and Joy</h3>
+          <p>Located in Dorchester’s Uphams Corner area, St. Mary’s Episcopal Church named Ministries of Sustenance and Joy as a central expression of its calling.</p>
+          <a class="cc-readmore" href="#">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Harvard-Epworth+UMC" alt="Harvard-Epworth United Methodist Church placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Congregational Story</span>
+          <h3>Nurturing a Culture of Call</h3>
+          <p>Harvard-Epworth United Methodist Church reflected on purpose and calling among students, young adults, professionals, and entrepreneurial thinkers.</p>
+          <a class="cc-readmore" href="#">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Bethel+AME+Church" alt="Bethel AME Church placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Congregational Story</span>
+          <h3>“What’s Under Your Cloak?”</h3>
+          <p>Bethel AME Church in Lynn explored calling through the image of cloaks, preaching, congregational reflection, and a renewed sense of shared vocation.</p>
+          <a class="cc-readmore" href="#">Read More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <img src="https://via.placeholder.com/700x430?text=Partner+Congregations" alt="Partner congregations placeholder image">
+        <div class="cc-card-body">
+          <span class="cc-label">Partners</span>
+          <h3>Partner Congregations</h3>
+          <p>Explore the New England congregations that participated in Creative Callings and contributed wisdom from their ministry contexts.</p>
+          <a class="cc-readmore" href="#">View Partners ›</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cc-quote">
+    <blockquote>
+      “We are excited to embark on this work as a partnership with congregations. While the language of vocation has deep roots in Christian traditions, contemporary contexts raise new questions about how to creatively imagine, articulate, discern, and embody vocations.”
+      <cite>Dr. Claire Wolfteich, Project Director</cite>
+    </blockquote>
+  </section>
+
+  <section class="cc-section" id="vision">
+    <div class="cc-two-col">
+      <div class="cc-panel">
+        <h3>Our Vision</h3>
+        <p>Creative Callings addressed the struggle many people and communities face as they seek wisdom for how they are called to live faithfully in their own unique contexts.</p>
+        <p>The project created space for congregations to reflect on identity, vocation, relationships, meaning, and purpose.</p>
+      </div>
+      <div class="cc-panel" id="innovation-hub">
+        <h3>Innovation Hub</h3>
+        <p>The innovation hub supported the launching, testing, and refining of creative ministries designed to support lives of meaning and purpose.</p>
+        <p>It connected congregations and Boston University School of Theology faculty for mutual learning, support, and accountability over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-section" id="resources">
+    <div class="cc-section-header">
+      <div>
+        <h2>Resources</h2>
+        <div class="cc-underline"></div>
+        <p class="cc-section-intro">Recommended resources for congregations and individuals exploring call, vocation, work, and purpose.</p>
+      </div>
+    </div>
+
+    <div class="cc-grid">
+      <article class="cc-card">
+        <div class="cc-card-body">
+          <span class="cc-label">Initiative</span>
+          <h3>Called to Lives of Meaning and Purpose</h3>
+          <p>A broader Lilly Endowment initiative supporting Christian calling, congregational vitality, and new ministry models.</p>
+          <a class="cc-readmore" href="#">Learn More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <div class="cc-card-body">
+          <span class="cc-label">Partner Resource</span>
+          <h3>Studying Congregations</h3>
+          <p>A partner project focused on congregational life, research, and practical theological learning.</p>
+          <a class="cc-readmore" href="#">Learn More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <div class="cc-card-body">
+          <span class="cc-label">Work & Vocation</span>
+          <h3>Theology of Work Project</h3>
+          <p>Biblical, theological, and pastoral resources related to work, calling, and Christian life.</p>
+          <a class="cc-readmore" href="#">Learn More ›</a>
+        </div>
+      </article>
+
+      <article class="cc-card">
+        <div class="cc-card-body">
+          <span class="cc-label">Vocation</span>
+          <h3>Collegeville Institute</h3>
+          <p>Books, videos, small group programs, and resources for exploring calling in congregational settings.</p>
+          <a class="cc-readmore" href="#">Learn More ›</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cc-section" id="podcast">
+    <div class="cc-feature">
+      <div>
+        <div class="cc-kicker">Podcast</div>
+        <h2>Voice of Vocation</h2>
+        <p>A podcast about calling, purpose, and the stories that shape how we live and work in the world. This section can feature the 2026 podcast as the living continuation of the Creative Callings archive.</p>
+        <a class="cc-btn" href="https://open.spotify.com/" target="_blank" rel="noopener">Listen on Spotify</a>
+      </div>
+      <img src="https://via.placeholder.com/900x650?text=Voice+of+Vocation+Podcast" alt="Voice of Vocation podcast placeholder image">
+    </div>
+  </section>
+
+  <section class="cc-section" id="resource-directory">
+    <div class="cc-section-header">
+      <div>
+        <h2>Resource Directory</h2>
+        <div class="cc-underline"></div>
+        <p class="cc-section-intro">Explore migrated Creative Callings materials by theme, story, event, and resource type.</p>
+      </div>
+    </div>
+
+    <div class="cc-two-col">
+      <div class="cc-panel">
+        <h3>Stories & People</h3>
+        <ul class="cc-list">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Our Institutions</a></li>
+          <li><a href="#">Partner Congregations</a></li>
+          <li><a href="#">Congregational Conversations</a></li>
+        </ul>
+      </div>
+      <div class="cc-panel">
+        <h3>Vision & Practice</h3>
+        <ul class="cc-list">
+          <li><a href="#">Project Details</a></li>
+          <li><a href="#">Our Vision</a></li>
+          <li><a href="#">Innovation Hub</a></li>
+          <li><a href="#">Journeying With Us</a></li>
+          <li><a href="#">Congregational Projects</a></li>
+          <li><a href="#">Hub Resources</a></li>
+          <li><a href="#">Hub Events</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-footer-cta" id="contact">
+    <h2>Connect with the Center for Practical Theology</h2>
+    <p>For questions about Creative Callings, project resources, or the Voice of Vocation podcast, contact the Center for Practical Theology.</p>
+    <a class="cc-btn" href="mailto:callings@bu.edu">Email the Project Team</a>
+    <p class="cc-small-note">Replace this email address with the final CPT contact address before publishing.</p>
+  </section>
+  <script>
+    (function () {
+      var counters = document.querySelectorAll('.cc-count');
+      if (!counters.length) return;
+
+      function animateCounter(counter) {
+        if (counter.dataset.animated === 'true') return;
+        counter.dataset.animated = 'true';
+
+        var target = parseFloat(counter.getAttribute('data-target')) || 0;
+        var decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+        var suffix = counter.getAttribute('data-suffix') || '';
+        var duration = 1200;
+        var startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          var progress = Math.min((timestamp - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var value = target * eased;
+          counter.textContent = value.toFixed(decimals) + suffix;
+
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            counter.textContent = target.toFixed(decimals) + suffix;
+          }
+        }
+
+        window.requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.45 });
+
+        counters.forEach(function (counter) {
+          observer.observe(counter);
+        });
+      } else {
+        counters.forEach(animateCounter);
+      }
+    })();
+  </script>
+</div>
